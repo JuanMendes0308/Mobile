@@ -3,10 +3,11 @@ import {
   View,
   Text,
   Image,
+  TouchableOpacity,
   StyleSheet,
 } from "react-native";
 
-export default function GameInfo() {
+export default function GameInfo({ abrirModal }) {
   return (
     <View style={styles.card}>
 
@@ -24,37 +25,17 @@ export default function GameInfo() {
       <Text style={styles.description}>
         Pokémon FireRed é um jogo de RPG e aventura lançado para
         Game Boy Advance. Nele, o jogador explora a região de Kanto,
-        captura Pokémon, enfrenta treinadores e busca conquistar
-        o título de Campeão da Liga Pokémon.
+        captura Pokémon e enfrenta diversos treinadores.
       </Text>
 
-      <Text style={styles.sectionTitle}>
-        📋 Informações
-      </Text>
-
-      <Text style={styles.info}>
-        🎮 Gênero: RPG / Aventura
-      </Text>
-
-      <Text style={styles.info}>
-        🎯 Plataforma: Game Boy Advance
-      </Text>
-
-      <Text style={styles.info}>
-        📅 Lançamento: 2004
-      </Text>
-
-      <Text style={styles.info}>
-        🌎 Região: Kanto
-      </Text>
-
-      <Text style={styles.info}>
-        🏢 Desenvolvedora: Game Freak
-      </Text>
-
-      <Text style={styles.info}>
-        🏢 Publicadora: Nintendo
-      </Text>
+      <TouchableOpacity
+        style={styles.button}
+        onPress={abrirModal}
+      >
+        <Text style={styles.buttonText}>
+          Ver capa e informações
+        </Text>
+      </TouchableOpacity>
 
     </View>
   );
@@ -76,14 +57,6 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
 
-  sectionTitle: {
-    color: "#d62828",
-    fontSize: 20,
-    fontWeight: "bold",
-    marginTop: 20,
-    marginBottom: 12,
-  },
-
   image: {
     width: "100%",
     height: 200,
@@ -95,11 +68,19 @@ const styles = StyleSheet.create({
     color: "#444444",
     fontSize: 16,
     lineHeight: 24,
+    marginBottom: 15,
   },
 
-  info: {
-    color: "#333333",
+  button: {
+    backgroundColor: "#d62828",
+    padding: 14,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+
+  buttonText: {
+    color: "#ffffff",
     fontSize: 16,
-    marginBottom: 10,
+    fontWeight: "bold",
   },
 });

@@ -1,24 +1,28 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, ScrollView, StyleSheet } from "react-native";
 
 import Header from "./components/Header";
 import GameInfo from "./components/GameInfo";
+import GameModal from "./components/GameModal";
 import Starters from "./components/Starters";
 import Objectives from "./components/Objectives";
 import Curiosities from "./components/Curiosities";
 import Footer from "./components/Footer";
 
 export default function App() {
+
+  const [modalVisible, setModalVisible] = useState(false);
+
   return (
     <View style={styles.container}>
 
-      {/* CABEÇALHO */}
       <Header />
 
-      {/* CONTEÚDO PRINCIPAL */}
       <ScrollView style={styles.main}>
 
-        <GameInfo />
+        <GameInfo
+          abrirModal={() => setModalVisible(true)}
+        />
 
         <Starters />
 
@@ -28,8 +32,12 @@ export default function App() {
 
       </ScrollView>
 
-      {/* RODAPÉ */}
       <Footer />
+
+      <GameModal
+        visible={modalVisible}
+        fecharModal={() => setModalVisible(false)}
+      />
 
     </View>
   );
